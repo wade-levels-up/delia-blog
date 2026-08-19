@@ -18,6 +18,9 @@
         <div class="navbar-start">
             <a href="/" class="btn btn-ghost text-xl text-white">Delia's Blog</a>
         </div>
+        <div class="navbar-center">
+            <button class="btn btn-ghost">D</button>
+        </div>
         <div class="navbar-end gap-2">
             <a href="/" class="btn btn-primary  btn-sm">Home</a>
             <a href="/about" class="btn btn-secondary btn-sm">About Me</a>
