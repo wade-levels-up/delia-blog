@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html data-theme="luxury" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{{ isset($title) ? $title . " - Delia's Blog" : "Delia's Blog" }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+
+<body class="min-h-screen bg-black text-white">
+
+    {{-- Navigation Topbar --}}
+    <nav class="navbar glass">
+        <div class="navbar-start">
+            <a href="/" class="btn btn-ghost text-xl text-white">Delia's Blog</a>
+        </div>
+        <div class="navbar-end gap-2">
+            <a href="/" class="btn btn-primary  btn-sm">Home</a>
+            <a href="/about" class="btn btn-secondary btn-sm">About Me</a>
+        </div>
+    </nav>
+
+    {{-- Latest Posts --}}
+    <main class="flex flex-col items-center gap-6 p-6">
+        {{ $slot }}
+    </main>
+</body>
+
+</html>
