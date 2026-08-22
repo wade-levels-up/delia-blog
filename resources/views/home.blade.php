@@ -4,7 +4,7 @@
     </x-slot:title>
 
     <h1>Latest Posts</h1>
-    <section class="flex flex-col">
+    <section class="flex flex-col gap-2">
 
         {{-- Blog Post Cards --}}
         @forelse ($posts as $post)

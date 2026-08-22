@@ -22,10 +22,25 @@
             <button class="btn btn-ghost">D</button>
         </div>
         <div class="navbar-end gap-2">
+            <a href="/posts/create" class="btn btn-outline-primary  btn-sm">Create New Post</a>
             <a href="/" class="btn btn-primary  btn-sm">Home</a>
             <a href="/about" class="btn btn-secondary btn-sm">About Me</a>
         </div>
     </nav>
+
+    {{-- Success Toast --}}
+    @if (session('success'))
+        <div class="toast toast-top toast-center">
+            <div class="alert alert-success animate-fade-out">
+                <svg xmlns="<http://www.w3.org/2000/svg>" class="h-6 w-6 shrink-0 stroke-current" fill="none"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>{{ session('success') }}</span>
+            </div>
+        </div>
+    @endif
 
     {{-- Latest Posts --}}
     <main class="flex flex-col items-center gap-6 p-6">
