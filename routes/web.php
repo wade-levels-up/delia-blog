@@ -1,14 +1,35 @@
 <?php
 
+use App\Http\Controllers\Auth\Login;
+use App\Http\Controllers\Auth\Logout;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
+// Home
 Route::get("/", [HomeController::class, 'index']);
 
-Route::get("/posts/create", [PostController::class, 'create']);
-Route::post('/posts', [PostController::class, 'store'])->middleware('throttle:storingPosts');
+// Posts
+Route::get("/posts/create", [PostController::class, 'create'])->middleware('auth');
 
+Route::post('/posts', [PostController::class, 'store'])
+    ->middleware(['auth', 'throttle:storingPosts']);
+
+Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
+
+// Auth
+Route::view('/login', 'auth.login')
+    ->middleware('guest')
+    ->name('login');
+
+Route::post('/login', Login::class)->middleware('guest');
+
+Route::post('/logout', Logout::class)
+    ->middleware('auth')
+    ->name('logout');
+
+// Pages
 Route::get("/about", function () {
     return view('about');
 });
