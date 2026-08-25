@@ -6,27 +6,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>{{ isset($title) ? $title . " - Delia's Blog" : "Delia's Blog" }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+DE+SAS+Guides&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="min-h-screen bg-black text-white">
+<body
+    class="min-h-screen bg-[url(https://images.unsplash.com/photo-1526996233918-d7059afc59bf?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)] text-white">
 
     {{-- Navigation Topbar --}}
     <nav class="navbar glass">
         <div class="navbar-start">
-            <a href="/login" class="text-xl text-white">Delia's Blog</a>
+            <a href="/login" class="text-2xl text-white font-brand">Delia's Blog</a>
         </div>
         <div class="navbar-end gap-2">
             @auth
-                <a href="/posts/create" class="btn btn-outline-primary  btn-sm">Create New Post</a>
+                <a href="/posts/create" class="btn btn-outline-primary btn-sm">Create New Post</a>
             @endauth
-            <a href="/" class="btn btn-primary  btn-sm">Home</a>
-            <a href="/about" class="btn btn-secondary btn-sm">About Me</a>
+            <a href="/" class="btn btn-outline-primary btn-sm">Home</a>
+            <a href="/about" class="btn btn-outline-primary btn-sm">About Me</a>
             @auth
                 <form action="/logout" method="POST">
-                    <button type="submit" class="btn btn-sm">Logout</button>
+                    <button type="submit" class="btn btn-outline-primary btn-sm">Logout</button>
                 </form>
             @endauth
         </div>

@@ -4,8 +4,10 @@
     </x-slot:title>
     <form action="/posts" method="POST" class="flex flex-col gap-2">
         @csrf
+
+        {{-- Title --}}
         <label for="title">Title</label>
-        <input type="text" name="title" class="input @error('content') input-error @enderror">
+        <input type="text" name="title" class="input @error('title') input-error @enderror">
 
         @error('title')
             <div class="label">
@@ -14,11 +16,10 @@
             </div>
         @enderror
 
+        {{-- Content --}}
         <label for="content">Content</label>
         <textarea name="content" id="content" cols="50" rows="10"
-            class="textarea @error('content') textarea-error @enderror" placeholder="Write your post here">
-            {{ old('content') }}
-        </textarea>
+            class="textarea @error('content') textarea-error @enderror" placeholder="Write your post here">{{ old('content') }}</textarea>
 
         @error('content')
             <div class="label">
@@ -27,6 +28,7 @@
             </div>
         @enderror
 
+        {{-- Submit --}}
         <button type="submit" class="btn">Submit</button>
     </form>
 </x-layout>

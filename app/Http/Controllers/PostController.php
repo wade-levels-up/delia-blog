@@ -60,7 +60,7 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
-        //
+        return view('posts.edit', compact('post'));
     }
 
     /**
@@ -68,7 +68,18 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
-        //
+        $validated = $request->validate([
+            'title' => 'required|string|min:1',
+            'content' => 'required|string|min:1',
+        ],
+        [
+            'title.required' => 'Please enter a title.',
+            'content.required' => 'Please write some content.'
+        ]);
+
+        $post->update($validated);
+
+        return redirect('/')->with('success', 'Post updated');
     }
 
     /**
