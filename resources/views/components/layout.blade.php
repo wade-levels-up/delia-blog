@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Playwrite+DE+SAS+Guides&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    <x-rich-text::styles />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -28,6 +29,7 @@
             <a href="/about" class="btn btn-outline-primary btn-sm">About Me</a>
             @auth
                 <form action="/logout" method="POST">
+                    @csrf
                     <button type="submit" class="btn btn-outline-primary btn-sm">Logout</button>
                 </form>
             @endauth

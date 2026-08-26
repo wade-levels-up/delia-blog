@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Symfony\Component\HtmlSanitizer\HtmlSanitizerInterface;
 
 class PostController extends Controller
 {
@@ -26,7 +27,7 @@ class PostController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, HtmlSanitizerInterface $sanitizer)
     {
         $validated = $request->validate([
             'title' => 'required|string|min:1',
@@ -39,7 +40,7 @@ class PostController extends Controller
 
         Post::create([
             'title' => $validated['title'],
-            'content' => $validated['content'],
+            'content' => $sanitizer->sanitize($validated['content']),
             // Replace user id with proper id later
             'user_id' => 1 
         ]);
@@ -66,7 +67,7 @@ class PostController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Post $post)
+    public function update(Request $request, Post $post, HtmlSanitizerInterface $sanitizer)
     {
         $validated = $request->validate([
             'title' => 'required|string|min:1',
@@ -77,6 +78,7 @@ class PostController extends Controller
             'content.required' => 'Please write some content.'
         ]);
 
+        $validated['content'] = $sanitizer->sanitize($validated['content']);
         $post->update($validated);
 
         return redirect('/')->with('success', 'Post updated');

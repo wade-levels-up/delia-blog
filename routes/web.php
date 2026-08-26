@@ -20,7 +20,7 @@ Route::delete('/posts/{post}/delete', [PostController::class, 'delete'])->middle
 
 // Auth
 Route::view('/login', 'auth.login')->middleware('guest')->name('login');
-Route::post('/login', Login::class)->middleware('guest');
+Route::post('/login', Login::class)->middleware('guest')->middleware('throttle:login');
 Route::post('/logout', Logout::class)->middleware('auth')->name('logout');
 
 // Pages

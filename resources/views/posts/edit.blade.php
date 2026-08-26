@@ -20,8 +20,7 @@
 
         {{-- Content --}}
         <label for="content">Content</label>
-        <textarea name="content" id="content" cols="50"
-            rows="10"class="textarea @error('content') textarea-error @enderror" placeholder="Write your post here">{{ $post->content }}</textarea>
+        <x-rich-text::trix id="content" name="content" :value="old('content', $post->content)" />
 
         @error('content')
             <div class="label">
@@ -31,6 +30,8 @@
         @enderror
 
         {{-- Submit --}}
-        <button type="submit" class="btn">Save Changes</button>
+        <div class="flex justify-end w-full">
+            <button type="submit" class="btn btn-sm">Save Changes</button>
+        </div>
     </form>
 </x-layout>

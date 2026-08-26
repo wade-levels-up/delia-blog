@@ -18,8 +18,9 @@
 
         {{-- Content --}}
         <label for="content">Content</label>
-        <textarea name="content" id="content" cols="50" rows="10"
-            class="textarea @error('content') textarea-error @enderror" placeholder="Write your post here">{{ old('content') }}</textarea>
+        {{-- <textarea name="content" id="content" cols="50" rows="10"
+            class="textarea @error('content') textarea-error @enderror" placeholder="Write your post here">{{ old('content') }}</textarea> --}}
+        <x-rich-text::trix id="content" name="content" :value="old('content')" />
 
         @error('content')
             <div class="label">

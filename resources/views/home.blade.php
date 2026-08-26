@@ -15,7 +15,9 @@
                     class="carousel-item rounded-box flex flex-col w-[500px] h-full glass p-2 text-white mx-4">
                     <span class="w-full text-right text-xs">{{ $post->created_at->diffForHumans() }}</span>
                     <h2 class="card-title">{{ $post->title }}</h2>
-                    <p class="flex-1 mt-2">{{ Str::limit($post->content, 2000) }}</p>
+                    <article class="flex-1">
+                        {{ Str::limit($post->content->toPlainText(), 1000) }}
+                    </article>
                     <form action="/posts/{{ $post->id }}/delete" method="POST"
                         onsubmit="return confirm('Are you sure you want to delete this post?');"
                         class="card-actions justify-end align-middle">
