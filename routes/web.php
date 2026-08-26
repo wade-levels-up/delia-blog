@@ -16,6 +16,7 @@ Route::post('/posts', [PostController::class, 'store'])->middleware(['auth', 'th
 Route::put('/posts/{post}', [PostController::class, 'update'])->middleware('auth');
 Route::get('/posts/{post}/edit', [PostController::class, 'edit'])->middleware('auth')->name('posts.edit');
 Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
+Route::delete('/posts/{post}/delete', [PostController::class, 'delete'])->middleware('auth');
 
 // Auth
 Route::view('/login', 'auth.login')->middleware('guest')->name('login');

@@ -8,25 +8,7 @@
     <h1>Latest Posts</h1>
     <section class="flex gap-2 w-[500px] flex-wrap justify-center">
 
-        {{-- Blog Post Cards --}}
-        {{-- @forelse ($posts as $post)
-            <div class="card bg-primary shadow-sm w-[45%]">
-                <div class="card-body text-secondary">
-                    <span>{{ $post->created_at->diffForHumans() }}</span>
-                    <h2 class="card-title">{{ $post->title }}</h2>
-                    <p>{{ Str::limit($post->content, 80) }}</p>
-                    <div class="card-actions justify-end">
-                        @auth
-                            <a class="btn btn-secondary btn-sm" href="{{ route('posts.edit', $post->id) }}">Edit Post</a>
-                        @endauth
-                        <a class="btn btn-secondary btn-sm" href="{{ route('posts.show', $post->id) }}">Read More</a>
-                    </div>
-                </div>
-            </div>
-        @empty
-            <p class="text-gray-500">No posts yet...</p>
-        @endforelse --}}
-
+        {{-- Blog Post Carousel --}}
         <div class="carousel rounded-box h-128">
             @forelse ($posts as $post)
                 <div id="{{ $loop->iteration }}"
@@ -34,22 +16,28 @@
                     <span class="w-full text-right text-xs">{{ $post->created_at->diffForHumans() }}</span>
                     <h2 class="card-title">{{ $post->title }}</h2>
                     <p class="flex-1 mt-2">{{ Str::limit($post->content, 2000) }}</p>
-                    <div class="card-actions justify-end">
+                    <form action="/posts/{{ $post->id }}/delete" method="POST"
+                        onsubmit="return confirm('Are you sure you want to delete this post?');"
+                        class="card-actions justify-end align-middle">
+                        @csrf
+                        @method('DELETE')
                         @auth
-                            <a class="btn btn-secondary btn-sm" href="{{ route('posts.edit', $post->id) }}">Edit</a>
+                            <a class="btn btn-secondary btn-xs" href="{{ route('posts.edit', $post->id) }}">Edit</a>
+                            <button class="btn btn-secondary btn-xs" type="submit">Delete</button>
+
                         @endauth
-                        <a class="btn btn-secondary btn-sm" href="{{ route('posts.show', $post->id) }}">View</a>
-                    </div>
+                        <a class="btn btn-secondary btn-xs" href="{{ route('posts.show', $post->id) }}">View</a>
+                    </form>
                 </div>
             @empty
-                No Posts
+                <div class="carousel-item rounded-box w-fit p-2 text-white">
+                    No Posts Here...
+                </div>
             @endforelse
         </div>
 
-        @forelse ($posts as $post)
+        @foreach ($posts as $post)
             <a href="#{{ $loop->iteration }}" class="btn btn-xs">{{ $loop->iteration }}</a>
-        @empty
-            No Posts
-        @endforelse
+        @endforeach
     </section>
 </x-layout>
