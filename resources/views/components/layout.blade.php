@@ -14,23 +14,23 @@
 </head>
 
 <body
-    class="min-h-screen bg-[url(https://images.unsplash.com/photo-1526996233918-d7059afc59bf?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)] text-white">
+    class="min-h-screen bg-[url(https://images.unsplash.com/photo-1526996233918-d7059afc59bf?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)] bg-cover bg-center text-white">
 
     {{-- Navigation Topbar --}}
-    <nav class="navbar glass">
-        <div class="navbar-start">
+    <nav class="navbar glass flex flex-col gap-3 align-middle w-full md:flex-row">
+        <div class="flex">
             <a href="/login" class="text-2xl text-white font-brand">Delia's Blog</a>
         </div>
-        <div class="navbar-end gap-2">
+        <div class="flex gap-2 w-full justify-around md:justify-end">
             @auth
-                <a href="/posts/create" class="btn btn-outline-primary btn-sm">Create New Post</a>
+                <a href="/posts/create" class="btn btn-outline-primary btn-xs md:btn-sm">+ New Post</a>
             @endauth
-            <a href="/" class="btn btn-outline-primary btn-sm">Home</a>
-            <a href="/about" class="btn btn-outline-primary btn-sm">About Me</a>
+            <a href="/" class="btn btn-outline-primary btn-xs md:btn-sm">Home</a>
+            <a href="/about" class="btn btn-outline-primary btn-xs md:btn-sm">About Me</a>
             @auth
                 <form action="/logout" method="POST">
                     @csrf
-                    <button type="submit" class="btn btn-outline-primary btn-sm">Logout</button>
+                    <button type="submit" class="btn btn-outline-primary btn-xs md:btn-sm">Logout</button>
                 </form>
             @endauth
         </div>

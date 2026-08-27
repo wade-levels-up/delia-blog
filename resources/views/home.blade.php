@@ -6,13 +6,13 @@
     </x-slot:title>
 
     <h1>Latest Posts</h1>
-    <section class="flex gap-2 w-[500px] flex-wrap justify-center">
+    <section class="flex gap-2 w-screen max-w-[600px] flex-wrap justify-center px-2">
 
         {{-- Blog Post Carousel --}}
         <div class="carousel rounded-box h-128">
             @forelse ($posts as $post)
                 <div id="{{ $loop->iteration }}"
-                    class="carousel-item rounded-box flex flex-col w-[500px] h-full glass p-2 text-white mx-4">
+                    class="carousel-item rounded-box flex flex-col w-full h-full glass p-4 text-white mx-4">
                     <span class="w-full text-right text-xs">{{ $post->created_at->diffForHumans() }}</span>
                     <h2 class="card-title">{{ $post->title }}</h2>
                     <article class="flex-1">
