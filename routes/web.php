@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\Logout;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 // Home
@@ -24,6 +25,4 @@ Route::post('/login', Login::class)->middleware('guest')->middleware('throttle:l
 Route::post('/logout', Logout::class)->middleware('auth')->name('logout');
 
 // Pages
-Route::get("/about", function () {
-    return view('about');
-});
+Route::get("/about", [UserController::class, 'show'])->name('user');
