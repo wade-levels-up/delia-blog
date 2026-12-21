@@ -11,6 +11,10 @@
     --animate-fade-out: fade-out 3s ease-out forwards;
 }
 
+@utility bg-site {
+    background-image: url('../images/background.jpeg');
+}
+
 * {
     box-sizing: border-box;
 }
